@@ -1,0 +1,7 @@
+[gd_scene load_steps=3 format=3 uid="uid://f4nn5nv047nn"]
+
+[ext_resource type="PackedScene" uid="uid://b5maqqtjewtns" path="res://Entity.tscn" id="1_xhfnw"]
+[ext_resource type="Script" uid="uid://ci3nxisr1jl0c" path="res://player.gd" id="2_kpjcp"]
+
+[node name="Player" instance=ExtResource("1_xhfnw")]
+script = ExtResource("2_kpjcp")

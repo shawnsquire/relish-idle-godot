@@ -1,0 +1,12 @@
+{
+	"max_health": 50,
+	"attack_power": 8,
+	"attack_bonus": 2,
+	"armor_class": 12,
+	"move_speed": 80,
+	"attack_range": 80,
+	"attack_speed": 2.0,
+	"color": [1.0, 0.0, 0.0, 1.0],
+	"can_leave_corpse": true,
+	"is_ally": false
+}

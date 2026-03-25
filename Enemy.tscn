@@ -1,0 +1,64 @@
+[gd_scene load_steps=3 format=3 uid="uid://f3m06xpexvbn"]
+
+[ext_resource type="PackedScene" uid="uid://b5maqqtjewtns" path="res://Entity.tscn" id="1_tt7e2"]
+
+[sub_resource type="GDScript" id="GDScript_tt7e2"]
+script/source = "extends Entity
+
+func _ready():
+	super._ready()  # Call parent _ready
+	
+	# Enemy-specific setup
+	is_ally = false
+	max_health = 50
+	current_health = 50
+	attack_power = 8
+	attack_bonus = 2
+	armor_class = 12
+	move_speed = 80
+	
+	# Visual
+	$ColorRect.color = Color.RED
+	
+	add_to_group(\"enemy\")
+	
+	find_nearest_target()
+
+func find_nearest_target():
+	# Get all allies (player + summons)
+	var allies = []
+	allies.append_array(get_tree().get_nodes_in_group(\"player\"))
+	allies.append_array(get_tree().get_nodes_in_group(\"ally\"))
+	
+	var nearest = null
+	var nearest_distance = INF
+	
+	for ally in allies:
+		var distance = global_position.distance_to(ally.global_position)
+		if distance < nearest_distance:
+			nearest = ally
+			nearest_distance = distance
+	
+	target = nearest
+
+func _physics_process(delta):
+	# Retarget periodically to switch to closer allies
+	if randf() < 0.01:  # 1% chance per frame to retarget
+		find_nearest_target()
+	
+	super._physics_process(delta)
+
+func die():
+	# Create corpse
+	var corpse = ColorRect.new()
+	corpse.size = Vector2(60, 60)
+	corpse.position = global_position - Vector2(30, 30)
+	corpse.color = Color(0.3, 0.2, 0.2)  # Dark gray/brown
+	corpse.add_to_group(\"corpse\")
+	get_parent().add_child(corpse)
+	
+	queue_free()
+"
+
+[node name="Entity" instance=ExtResource("1_tt7e2")]
+script = SubResource("GDScript_tt7e2")

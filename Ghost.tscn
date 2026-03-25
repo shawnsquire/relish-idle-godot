@@ -1,0 +1,57 @@
+[gd_scene load_steps=3 format=3 uid="uid://bpiakxstnqq13"]
+
+[ext_resource type="PackedScene" uid="uid://b5maqqtjewtns" path="res://Entity.tscn" id="1_k73yw"]
+
+[sub_resource type="GDScript" id="GDScript_k73yw"]
+script/source = "extends Entity
+
+var lifetime = 10.0  # Ghost lasts 10 seconds
+var time_alive = 0.0
+
+func _ready():
+	super._ready()
+	
+	is_ally = true
+	max_health = 30
+	current_health = 30
+	attack_power = 6
+	attack_bonus = 1
+	armor_class = 10
+	move_speed = 120  # Faster than enemies
+	attack_range = 60
+	
+	$ColorRect.color = Color(0.5, 0.5, 1.0, 0.7)  # Translucent blue
+	$ColorRect.modulate.a = 0.7  # Make it ghostly
+	
+	add_to_group(\"ally\")
+
+func _physics_process(delta):
+	time_alive += delta
+	
+	if time_alive >= lifetime:
+		die()
+		return
+	
+	# Find nearest enemy if we don't have a target
+	if not target or not is_instance_valid(target):
+		find_nearest_enemy()
+	
+	# Call parent movement/attack logic
+	super._physics_process(delta)
+
+func find_nearest_enemy():
+	var enemies = get_tree().get_nodes_in_group(\"enemy\")
+	var nearest = null
+	var nearest_distance = INF
+	
+	for enemy in enemies:
+		var distance = global_position.distance_to(enemy.global_position)
+		if distance < nearest_distance:
+			nearest = enemy
+			nearest_distance = distance
+	
+	target = nearest
+"
+
+[node name="Ghost" instance=ExtResource("1_k73yw")]
+script = SubResource("GDScript_k73yw")
